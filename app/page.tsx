@@ -3,30 +3,27 @@
 import React, { useState } from 'react';
 
 export default function Home() {
-  const presets = [
+ const presets = [
     {
       id: 1,
-      title: 'Alpine Lake',
-      prompt: 'Golden light drifts across the peaks, water ripples gently, camera glides forward...',
-      media: '/hero-bg.jpeg', // yahan apni image ya .mp4 video ka path dal dena
-    },
-    {
-      id: 2,
       title: 'Neon Drive',
       prompt: 'Sports car speeding through rain-soaked neon city streets, tracking shot...',
-      media: '/panel-1.jpeg',
+      thumbnail: '/vg3.jpeg',
+      media: '/Sports_car_accelerating_down_street_e6de06c4.mp4',
+    },
+   {
+      id: 2,
+      title: 'Ocean Turtle',
+      prompt: 'Underwater sunlight beams, sea turtle glides smoothly toward the lens...',
+      thumbnail: '/vg1.jpeg',
+      media: '/turtle.mp4', // yahan .mp4 video ka naam nahi hai
     },
     {
       id: 3,
-      title: 'Ocean Turtle',
-      prompt: 'Underwater sunlight beams, sea turtle glides smoothly toward the lens...',
-      media: '/panel-2.jpeg',
-    },
-    {
-      id: 4,
       title: 'Night Portrait',
-      prompt: 'Wind softly moves hair under city bokeh lights, slow cinematic dolly in...',
-      media: '/panel-3.jpeg',
+      prompt: 'Close-up of a stylish young Korean man smiling and signing his signature on the camera lens...',
+      thumbnail: '/vg2.jpeg',
+      media: '/Man_signing_camera_lens_cc6d94ff.mp4',
     },
   ];
 
@@ -36,6 +33,40 @@ export default function Home() {
   const [aspect, setAspect] = useState('16:9');
   const [duration, setDuration] = useState('8 sec');
   const [fileName, setFileName] = useState('No file chosen');
+
+  // ================= VIDEO-TO-VIDEO STATES =================
+  const v2vPresets = [
+    {
+      id: 1,
+      title: 'Cyberpunk Car',
+      before: '/vg3.jpeg',
+      after: '/vg3.jpeg',
+      prompt: 'Transform street into glowing neon cyberpunk city with heavy rain...',
+    },
+    {
+      id: 2,
+      title: 'Ocean Vibe',
+      before: '/vg1.jpeg',
+      after: '/vg1.jpeg',
+      prompt: 'Enhance underwater sunlight beams and vivid coral colors...',
+    },
+    {
+      id: 3,
+      title: 'Night Portrait',
+      before: '/vg2.jpeg',
+      after: '/vg2.jpeg',
+      prompt: 'Add dramatic warm bokeh lighting and film grain...',
+    },
+  ];
+
+  const [v2vMode, setV2vMode] = useState<'blend' | 'edit'>('blend');
+  const [v2vFile1, setV2vFile1] = useState('No file chosen');
+  const [v2vFile2, setV2vFile2] = useState('No file chosen');
+  const [v2vPrompt, setV2vPrompt] = useState('');
+  const [v2vEffect, setV2vEffect] = useState('Style Transfer');
+  const [v2vStrength, setV2vStrength] = useState(70);
+  const [splitPos, setSplitPos] = useState(50);
+  const [activeV2vPreset, setActiveV2vPreset] = useState(v2vPresets[0]);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -139,7 +170,7 @@ export default function Home() {
             {/* Sirf phone ke peeche solid black shield taake screen ke andar dots na dikhein */}
             <div className="pointer-events-none absolute right-[12%] top-[7%] h-[86%] w-[240px] rounded-[2.6rem] bg-black sm:w-[270px] lg:w-[300px]" />
 
-            <img
+           <img
               src="/phone_hero.jpeg"
               alt="Pixora Reels Preview"
               className="relative h-[460px] w-auto max-w-none object-contain mix-blend-lighten sm:h-[520px] lg:h-[580px]"
@@ -149,11 +180,19 @@ export default function Home() {
       </section>
 
       {/* ================= 4. VIDEO GENERATION STUDIO SECTION ================= */}
+    {/* ================= 4. VIDEO GENERATION STUDIO SECTION ================= */}
       <section
         id="studio"
-        className="border-t border-white/10 bg-[#050508] py-20 lg:py-28"
+        className="relative overflow-hidden border-t border-white/10 bg-[#050508] py-20 lg:py-28"
       >
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        {/* Background Wave Image */}
+        <img
+          src="/bgVidtoVid.jpeg"
+          alt="Background texture"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-3"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
           {/* Heading */}
           <div className="mb-12 text-center lg:text-left">
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -285,11 +324,23 @@ export default function Home() {
             {/* RIGHT SIDE: 4K Preview + 4 Thumbnails */}
             <div className="lg:col-span-7">
               <div className="overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
-                <img
-                  src={selectedMedia}
-                  alt="Preview"
-                  className="h-[340px] w-full object-cover sm:h-[400px]"
-                />
+               {selectedMedia.endsWith('.mp4') ? (
+                  <video
+                    key={selectedMedia}
+                    src={selectedMedia}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="h-[340px] w-full object-cover sm:h-[400px]"
+                  />
+                ) : (
+                  <img
+                    src={selectedMedia}
+                    alt="Preview"
+                    className="h-[340px] w-full object-cover sm:h-[400px]"
+                  />
+                )}
               </div>
 
               <div className="mt-4 flex items-center justify-between border-b border-white/10 pb-2">
@@ -299,8 +350,8 @@ export default function Home() {
               </div>
 
               {/* Clickable Thumbnails */}
-              <div className="mt-4 grid grid-cols-4 gap-3">
-                {presets.map((item) => (
+<div className="mt-4 grid grid-cols-3 gap-3">
+                  {presets.map((item) => (
                   <button
                     key={item.id}
                     type="button"
@@ -315,8 +366,8 @@ export default function Home() {
                         : 'border-white/10 opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img
-                      src={item.media}
+                   <img
+                      src={item.thumbnail}
                       alt={item.title}
                       className="h-16 w-full object-cover sm:h-20"
                     />
@@ -328,6 +379,231 @@ export default function Home() {
         </div>
       </section>
       
+      {/* ================= 5. VIDEO-TO-VIDEO & AI EDITING SECTION ================= */}
+      <section
+        id="v2v"
+        className="relative overflow-hidden border-t border-white/10 bg-[#050508] py-20 lg:py-28"
+      >
+        {/* Wave Background Image */}
+        <img
+src="/bgVidtoVid.jpeg"
+          alt="Background texture"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
+          {/* Heading */}
+          <div className="mb-10 text-center lg:text-left">
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Video-to-Video & AI Video Editing
+            </h2>
+          </div>
+
+        {/* Main Card */}
+          <div className="grid grid-cols-1 gap-8 rounded-3xl border border-white/10 bg-zinc-950/80 p-6 backdrop-blur-md lg:grid-cols-12 lg:p-8">
+            {/* LEFT SIDE: Controls */}
+            <div className="space-y-5 lg:col-span-5">
+              {/* Mode Toggle */}
+              <div className="inline-flex rounded-full border border-white/10 bg-black p-1">
+                <button
+                  type="button"
+                  onClick={() => setV2vMode('blend')}
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                    v2vMode === 'blend'
+                      ? 'border border-indigo-500 bg-indigo-500/20 text-white'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  Video + Video
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setV2vMode('edit')}
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                    v2vMode === 'edit'
+                      ? 'border border-indigo-500 bg-indigo-500/20 text-white'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  Edit Video
+                </button>
+              </div>
+
+              {/* Upload Primary Video */}
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/20 bg-white/[0.03] px-5 py-6 text-center transition hover:border-indigo-500/60">
+                <span className="text-sm font-semibold text-white">
+                  Upload your video
+                </span>
+                <span className="mt-1 text-xs text-zinc-400">
+                  MP4, WEBM or MOV
+                </span>
+                <div className="mt-3 flex items-center gap-3">
+                  <span className="rounded-lg bg-white px-3 py-1 text-xs font-semibold text-black">
+                    Choose File
+                  </span>
+                  <span className="max-w-[140px] truncate text-xs text-zinc-300">
+                    {v2vFile1}
+                  </span>
+                </div>
+                <input
+                  type="file"
+                  accept="video/*"
+                  onChange={(e) => setV2vFile1(e.target.files?.[0]?.name || 'No file chosen')}
+                  className="hidden"
+                />
+              </label>
+
+              {/* Upload Reference Video (Only in Video + Video mode) */}
+              {v2vMode === 'blend' && (
+                <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/20 bg-white/[0.03] px-5 py-6 text-center transition hover:border-indigo-500/60">
+                  <span className="text-sm font-semibold text-white">
+                    Upload a reference video
+                  </span>
+                  <span className="mt-1 text-xs text-zinc-400">
+                    Its look is blended into yours
+                  </span>
+                  <div className="mt-3 flex items-center gap-3">
+                    <span className="rounded-lg bg-white px-3 py-1 text-xs font-semibold text-black">
+                      Choose File
+                    </span>
+                    <span className="max-w-[140px] truncate text-xs text-zinc-300">
+                      {v2vFile2}
+                    </span>
+                  </div>
+                  <input
+                    type="file"
+                    accept="video/*"
+                    onChange={(e) => setV2vFile2(e.target.files?.[0]?.name || 'No file chosen')}
+                    className="hidden"
+                  />
+                </label>
+              )}
+
+              {/* Prompt Box */}
+              <div>
+                <label className="mb-2 block text-sm font-medium text-zinc-200">
+                  Prompt
+                </label>
+                <textarea
+                  rows={3}
+                  value={v2vPrompt}
+                  onChange={(e) => setV2vPrompt(e.target.value)}
+                  placeholder="Describe the change you want..."
+                  className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              {/* Quick Edit Pills */}
+              <div className="flex flex-wrap gap-2">
+                {['Style Transfer', 'Change Background', 'Slow Motion', 'Upscale 4K'].map((effect) => (
+                  <button
+                    key={effect}
+                    type="button"
+                    onClick={() => setV2vEffect(effect)}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                      v2vEffect === effect
+                        ? 'border-indigo-500 bg-indigo-500/20 text-white'
+                        : 'border-white/15 bg-white/5 text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {effect}
+                  </button>
+                ))}
+              </div>
+
+              {/* Strength Slider */}
+              <div>
+                <div className="mb-2 flex justify-between text-xs text-zinc-300">
+                  <span>Strength {v2vStrength}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={v2vStrength}
+                  onChange={(e) => setV2vStrength(Number(e.target.value))}
+                  className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-zinc-700 accent-indigo-500"
+                />
+              </div>
+
+              {/* Transform Button */}
+              <button
+                type="button"
+                onClick={() =>
+                  alert(`Transforming video with ${v2vEffect} at ${v2vStrength}% strength!`)
+                }
+                className="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:opacity-90"
+              >
+                ✦ Transform Video
+              </button>
+            </div>
+
+            {/* RIGHT SIDE: Only Before / After Car Videos Comparison */}
+            <div className="flex flex-col justify-center lg:col-span-7">
+              <div className="relative h-[320px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black sm:h-[440px]">
+                {/* After Video (High Quality - Full Background) */}
+                <video
+                  src="/car-low.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+
+                {/* Before Video (Low Quality - Clipped by Slider) */}
+                <div
+                  className="absolute inset-0 overflow-hidden"
+                  style={{ clipPath: `inset(0 ${100 - splitPos}% 0 0)` }}
+                >
+                  <video
+                    src="/car-high.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                {/* Labels */}
+                <span className="absolute left-4 top-4 rounded-md bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+                  Before
+                </span>
+                <span className="absolute right-4 top-4 rounded-md bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+                  After
+                </span>
+
+                {/* Vertical Divider Line + Knob */}
+                <div
+                  className="pointer-events-none absolute inset-y-0 w-0.5 bg-white/80"
+                  style={{ left: `${splitPos}%` }}
+                >
+                  <div className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-indigo-500 text-xs font-bold text-white shadow-lg">
+                    ↔
+                  </div>
+                </div>
+
+                {/* Invisible Range Input to Drag Smoothly */}
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={splitPos}
+                  onChange={(e) => setSplitPos(Number(e.target.value))}
+                  aria-label="Before and after comparison slider"
+                  className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+                />
+              </div>
+
+              <p className="mt-3 text-xs font-medium text-zinc-400">
+                Demo preview · drag to compare
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
