@@ -14,7 +14,12 @@ const plans: Plan[] = [
     name: "Starter",
     audience: "For first experiments",
     price: "$0",
-    features: ["30 credits monthly", "720p export", "Watermarked videos"],
+    features: [
+      "30 credits monthly",
+      "720p export",
+      "Watermarked videos",
+      "Limited motion presets",
+    ],
     action: "Start free",
   },
   {
@@ -28,7 +33,6 @@ const plans: Plan[] = [
       "Priority rendering",
     ],
     action: "Get Creator",
-    featured: true,
   },
   {
     name: "Studio",
@@ -84,9 +88,7 @@ function PlanCard({ plan }: { plan: Plan }) {
           <span className="text-4xl font-semibold leading-none tracking-[-0.06em] text-white">
             {plan.price}
           </span>
-          <span className="text-xs font-medium text-neutral-500">
-            /month
-          </span>
+          <span className="text-xs font-medium text-neutral-500">/month</span>
         </p>
         <ul className="mt-6 space-y-3 border-t border-white/[0.07] pt-5 text-xs leading-5 text-neutral-300">
           {plan.features.map((feature) => (
@@ -105,7 +107,7 @@ function PlanCard({ plan }: { plan: Plan }) {
 
       <Link
         href={`/pricing#${planId}`}
-        className={`relative mt-auto flex h-11 w-full items-center justify-center rounded-full border text-xs font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white ${
+        className={`relative mt-6 flex h-11 w-full items-center justify-center rounded-full border text-xs font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white ${
           plan.featured
             ? "border-white bg-white text-black hover:bg-neutral-200"
             : "border-white/[0.1] bg-white/[0.035] text-white hover:border-white/25 hover:bg-white/[0.08]"
@@ -142,8 +144,8 @@ export default function Pricing() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-6 text-neutral-400">
-            Start creating for free, then upgrade when your ideas need more
-            room to move.
+            Start creating for free, then upgrade when your ideas need more room
+            to move.
           </p>
         </header>
         <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3 md:gap-5">
