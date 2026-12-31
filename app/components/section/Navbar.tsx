@@ -12,10 +12,10 @@ interface NavigationItem {
 }
 
 const navigationItems: NavigationItem[] = [
-  { label: "Enterprise", href: "/enterprises" },
+  { label: "Home", href: "/" },
+  { label: "Explore", href: "/explore" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Resources", href: "/resources" },
-  { label: "Community", href: "/community" },
+  { label: "My Creations", href: "/my-creations" },
 ];
 
 const languages: string[] = [
@@ -96,11 +96,11 @@ export default function Navbar() {
             </div>
 
             <Link
-              href="/login"
-              className="text-sm font-semibold text-gray-300 transition-colors duration-500 ease-in-out hover:text-white"
-            >
-              Log in
-            </Link>
+  href="/sign-in" // <-- /login ki jagah /sign-in kar dein
+  className="text-sm font-semibold text-gray-300 transition-colors duration-500 ease-in-out hover:text-white"
+>
+  Sign In
+</Link>
 
             <Link
               href="/signup"
@@ -167,13 +167,13 @@ export default function Navbar() {
             </div>
 
             <div className="mt-3 flex gap-3">
-              <Link
-                href="/login"
-                onClick={() => setMobileOpen(false)}
-                className="flex-1 rounded-xl border border-white/15 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                Log in
-              </Link>
+             <Link
+  href="/sign-in"
+  onClick={() => setMobileOpen(false)}
+  className="flex-1 rounded-xl border border-white/15 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10"
+>
+  Sign In
+</Link>
 
               <Link
                 href="/signup"
