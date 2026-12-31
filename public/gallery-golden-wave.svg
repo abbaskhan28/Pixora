@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="320" y1="0" x2="320" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#F7B96D"/><stop offset=".52" stop-color="#F08C53"/><stop offset="1" stop-color="#78485B"/></linearGradient>
+    <linearGradient id="sea" x1="320" y1="257" x2="320" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#416F78"/><stop offset=".5" stop-color="#22505C"/><stop offset="1" stop-color="#142F40"/></linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(0 155 -212 0 342 183)" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE7A6" stop-opacity=".76"/><stop offset="1" stop-color="#FBA35F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#sky)"/><rect width="640" height="420" fill="url(#sun)"/>
+  <circle cx="342" cy="178" r="49" fill="#FFE4AC" fill-opacity=".84"/>
+  <path d="M0 252c137 2 241-10 342-16 109-7 201 2 298 13v171H0V252Z" fill="url(#sea)"/>
+  <path d="M0 291c106-31 205-17 296 8 121 34 222 29 344-7v128H0V291Z" fill="#285460"/>
+  <path d="M0 334c117-24 203-4 300 16 111 22 233 9 340-21v91H0v-86Z" fill="#173B4A"/>
+  <path d="M78 266c100-35 198-50 291-49 69 1 129 16 202 49-91-18-170-16-229 0-91 25-172 35-264 0Z" fill="#E6A65C"/>
+  <path d="M0 314c146-37 261-18 353 3 107 24 187 8 287-25v44c-110 41-220 46-337 18-97-23-193-33-303 7v-47Z" fill="#E7A761"/>
+  <path d="M31 358c89-25 163-26 249-6m106 6c79 8 146-2 226-28" stroke="#F9D89A" stroke-opacity=".59" stroke-width="5" stroke-linecap="round"/>
+  <path d="M362 214c19 1 34 13 43 28 9 15 16 27 23 39l-26 8-32-37-22-13 14-25Z" fill="#171E26"/><circle cx="362" cy="202" r="12" fill="#192027"/>
+  <path d="m352 215-19 16-8 28 13 6 17-21 17 20 23 2-4-17-26-21-13-13Z" fill="#141B23"/>
+  <path d="m337 257-23 28-27 15 7 9 39-8 29-29-25-15Zm59 1 14 23 32 13-5 12-40-5-26-28 25-15Z" fill="#171E25"/>
+  <path d="m289 310 83-5 20 6-19 8-80 3-14-6 10-6Z" fill="#F1E0BD"/><path d="m316 301 60 8" stroke="#725D54" stroke-width="3"/>
+</svg>

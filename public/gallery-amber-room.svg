@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="room" x1="320" y1="0" x2="320" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#6C351B"/><stop offset=".48" stop-color="#B9632D"/><stop offset="1" stop-color="#241717"/></linearGradient>
+    <linearGradient id="window" x1="498" y1="46" x2="498" y2="283" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD293"/><stop offset="1" stop-color="#9C4927"/></linearGradient>
+    <linearGradient id="chair" x1="160" y1="155" x2="402" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#D58345"/><stop offset=".6" stop-color="#874321"/><stop offset="1" stop-color="#3F241B"/></linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#room)"/>
+  <path d="M393 30h183v246H393z" fill="#3E251C" stroke="#2B1A16" stroke-width="13"/><path d="M410 47h149v208H410z" fill="url(#window)"/>
+  <path d="M484 47v208m-74-103h149" stroke="#6D3725" stroke-width="7"/>
+  <path d="M0 305c139-24 255-15 359 5 103 20 194 12 281-14v124H0V305Z" fill="#261818"/>
+  <path d="m396 299 166-26 78 32v115H343l53-121Z" fill="#35201A"/><path d="M0 356c104-27 189-27 301-2 98 22 214 21 339-3v69H0v-64Z" fill="#191314"/>
+  <ellipse cx="292" cy="359" rx="172" ry="24" fill="#FFB464" fill-opacity=".2"/>
+  <path d="M169 192c5-35 32-59 70-59h88c38 0 62 25 66 62l7 70-35 55H169l-29-54 29-74Z" fill="url(#chair)"/>
+  <path d="M193 158c12-21 29-31 53-31h74c30 0 49 16 59 42l12 52H178l15-63Z" fill="#C77B42"/>
+  <path d="M191 218h235l-16 92c-6 34-29 53-62 53h-93c-35 0-56-18-63-53l-1-92Z" fill="url(#chair)"/>
+  <path d="M208 229c20-17 49-22 79-19l7 143m2-140c39-13 72-7 94 18l-16 122" stroke="#F1A45D" stroke-opacity=".45" stroke-width="5"/>
+  <path d="m187 314-34 67m260-67 34 67" stroke="#57301F" stroke-width="14" stroke-linecap="round"/>
+  <path d="M526 284v77" stroke="#29201A" stroke-width="8"/><path d="M494 283h64l-12-30h-41l-11 30Z" fill="#D28A4D"/>
+  <path d="M499 275h54" stroke="#FFDB9F" stroke-opacity=".86" stroke-width="4"/><circle cx="526" cy="298" r="5" fill="#FFE0A6"/>
+  <path d="M76 309v-91" stroke="#38231B" stroke-width="8"/><path d="M44 219h64l-12-28H56l-12 28Z" fill="#B36B39"/>
+  <path d="M49 211h53" stroke="#FFD18B" stroke-width="4"/><path d="m46 308-22 49m87-49 18 49" stroke="#36211B" stroke-width="7"/>
+</svg>

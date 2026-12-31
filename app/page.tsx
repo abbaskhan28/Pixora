@@ -1,10 +1,13 @@
-import Navbar from "./components/section/Navbar";
-import FirstSection from "./components/section/FirstSection";
+import MadeWith from "./components/MadeWith";
+import ThreeSteps from "./components/ThreeStep";
+import Cards from "./components/Cards";
 
 export default function Home() {
   return (
-    <>
-      <FirstSection />
-    </>
+    <main>
+      <ThreeSteps />
+      <MadeWith />
+      <Cards />
+    </main>
   );
 }
