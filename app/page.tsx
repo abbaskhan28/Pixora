@@ -1,7 +1,11 @@
-import Header from './components/header';
-import About from './components/about';
-import Generator from './components/generator';
-import VideoSection from './components/video';
+import Header from "./components/header";
+import About from "./components/about";
+import Generator from "./components/generator";
+import VideoSection from "./components/video";
+
+import ThreeSteps from "./components/ThreeStep";
+import MadeWith from "./components/MadeWith";
+import Cards from "./components/Cards";
 
 export default function Home() {
   return (
@@ -10,6 +14,10 @@ export default function Home() {
       <About />
       <Generator />
       <VideoSection />
+
+      <ThreeSteps />
+      <MadeWith />
+      <Cards />
     </main>
   );
 }

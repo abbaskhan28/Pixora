@@ -1,7 +1,12 @@
+import SectionPage from "../components/SectionPage";
+
 export default function Enterprises() {
   return (
-    <div>
-      <h1 className="text-3xl font-bold underline">Enterprises</h1>
-    </div>
+    <SectionPage
+      eyebrow="Pixora for teams"
+      title="Enterprises"
+      description="Give your team a focused space to turn visual ideas into polished motion."
+      tone="neutral"
+    />
   );
 }

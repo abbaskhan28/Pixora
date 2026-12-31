@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="360" y1="0" x2="360" y2="285" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6DB7E3"/>
+      <stop offset=".52" stop-color="#B9D9E7"/>
+      <stop offset="1" stop-color="#F2D8B8"/>
+    </linearGradient>
+    <linearGradient id="water" x1="360" y1="238" x2="360" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24677B"/>
+      <stop offset=".48" stop-color="#20596C"/>
+      <stop offset="1" stop-color="#0D3345"/>
+    </linearGradient>
+    <linearGradient id="sunpath" x1="359" y1="238" x2="359" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D2E8E3" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#94C6CE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pine" x1="33" y1="96" x2="205" y2="317" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#194D59"/>
+      <stop offset="1" stop-color="#082C39"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <rect width="720" height="420" fill="url(#sky)"/>
+  <path d="M0 37 95 14l73 20 61-16 74 31 66-21 56 24 74-31 86 31 58-19 77 30v78H0V37Z" fill="#F4F4ED" fill-opacity=".12"/>
+  <ellipse cx="371" cy="170" rx="232" ry="33" fill="#FBE8CB" fill-opacity=".35" filter="url(#soft)"/>
+  <path d="m0 226 41-53 28 16 31-73 47 53 24-37 33 32 41-84 47 76 25-32 31 46 37-77 45 64 27-44 37 49 34-28 29 44 39-20 36 42v53H0v-61Z" fill="#426F82"/>
+  <path d="m0 225 42-53 27 17 31-73 40 49-18 25-25-13-34 51-20-13-22 35H0v-25Z" fill="#284F67"/>
+  <path d="m184 192 61-112 47 76-25 34-17-14-20 22-18-14-28 22-20 2 20-16Z" fill="#7197A4"/>
+  <path d="m242 161 3-81 47 76-25 34-17-14-20 22-18-14 30-23Z" fill="#E0E2D9"/>
+  <path d="m309 205 74-92 43 41 44-27 56 53 37-36 58 45 49-22 50 51v43H0v-20l54-26 50 16 46-25 54 18 42-26 63 17Z" fill="#234F5C"/>
+  <path d="m374 152 9-39 43 41-26 8-12-10-14 15-18-11 18-4Z" fill="#D9E2DB"/>
+  <path d="m477 181 35-1 35-39 41 45-28-8-20 13-27-11-36 11-27-10 27 0Z" fill="#577D82"/>
+  <path d="M0 240c94 7 172-5 245-2 81 3 127-7 214-1 100 8 173-1 261 0v183H0V240Z" fill="url(#water)"/>
+  <path d="M350 244h32l36 176H298l52-176Z" fill="url(#sunpath)" opacity=".42"/>
+  <path d="M0 264c89 4 136-9 223-3m50 3c87 3 131-8 222-2m61 1h164M31 285c73-4 108 4 183 0m163 1c66 3 104-3 166 0m88-2h71M0 313c51 2 90-4 140-1m315 2c86-3 143 5 265 0M72 343c82 1 122-5 201-1m223 1c66-3 123 3 197-1M0 376c72-2 139 4 205 1m319-2c63 2 125 0 196 3" stroke="#9CC8CA" stroke-opacity=".34" stroke-width="2"/>
+  <path d="M0 173 25 139l19 13 22-39 26 44 16-22 28 48 26-28 31 43v73H0v-98Z" fill="url(#pine)"/>
+  <path d="m0 219 26-38 22 32 28-54 32 57 21-33 34 56 23-19 26 34H0v-35Z" fill="#103A46"/>
+  <path d="M560 186 586 145l22 36 31-61 36 59 20-34 25 44v70H548l12-73Z" fill="#174451"/>
+  <path d="m572 224 31-53 23 43 28-38 28 47 19-28 19 36v39H557l15-46Z" fill="#0B3441"/>
+  <path d="M0 397h720v23H0z" fill="#092C39" fill-opacity=".45"/>
+</svg>
